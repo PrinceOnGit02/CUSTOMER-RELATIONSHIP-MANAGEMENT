@@ -1,245 +1,279 @@
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Area,
+  AreaChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+} from "recharts";
 
 import { useTheme } from "@/hooks/use-theme";
-
 import { overviewData, recentSalesData, topProducts } from "@/constants";
-
 import { Footer } from "@/layouts/footer";
 
-import { CreditCard, DollarSign, Package, PencilLine, Star, Trash, TrendingUp, Users } from "lucide-react";
+import {
+  CreditCard,
+  DollarSign,
+  Package,
+  PencilLine,
+  Star,
+  Trash,
+  TrendingUp,
+  Users,
+} from "lucide-react";
+
+/* INR formatter */
+const formatINR = (value) =>
+  `₹${Number(value).toLocaleString("en-IN")}`;
 
 const DashboardPage = () => {
-    const { theme } = useTheme();
+  const { theme } = useTheme();
 
-    return (
-        <div className="flex flex-col gap-y-4">
-            <h1 className="title">Dashboard</h1>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                <div className="card">
-                    <div className="card-header">
-                        <div className="w-fit rounded-lg bg-blue-500/20 p-2 text-blue-500 transition-colors dark:bg-blue-600/20 dark:text-blue-600">
-                            <Package size={26} />
-                        </div>
-                        <p className="card-title">Total Products</p>
-                    </div>
-                    <div className="card-body bg-slate-100 transition-colors dark:bg-slate-950">
-                        <p className="text-3xl font-bold text-slate-900 transition-colors dark:text-slate-50">25,154</p>
-                        <span className="flex w-fit items-center gap-x-2 rounded-full border border-blue-500 px-2 py-1 font-medium text-blue-500 dark:border-blue-600 dark:text-blue-600">
-                            <TrendingUp size={18} />
-                            25%
-                        </span>
-                    </div>
-                </div>
-                <div className="card">
-                    <div className="card-header">
-                        <div className="rounded-lg bg-blue-500/20 p-2 text-blue-500 transition-colors dark:bg-blue-600/20 dark:text-blue-600">
-                            <DollarSign size={26} />
-                        </div>
-                        <p className="card-title">Total Paid Orders</p>
-                    </div>
-                    <div className="card-body bg-slate-100 transition-colors dark:bg-slate-950">
-                        <p className="text-3xl font-bold text-slate-900 transition-colors dark:text-slate-50">$16,000</p>
-                        <span className="flex w-fit items-center gap-x-2 rounded-full border border-blue-500 px-2 py-1 font-medium text-blue-500 dark:border-blue-600 dark:text-blue-600">
-                            <TrendingUp size={18} />
-                            12%
-                        </span>
-                    </div>
-                </div>
-                <div className="card">
-                    <div className="card-header">
-                        <div className="rounded-lg bg-blue-500/20 p-2 text-blue-500 transition-colors dark:bg-blue-600/20 dark:text-blue-600">
-                            <Users size={26} />
-                        </div>
-                        <p className="card-title">Total Customers</p>
-                    </div>
-                    <div className="card-body bg-slate-100 transition-colors dark:bg-slate-950">
-                        <p className="text-3xl font-bold text-slate-900 transition-colors dark:text-slate-50">15,400k</p>
-                        <span className="flex w-fit items-center gap-x-2 rounded-full border border-blue-500 px-2 py-1 font-medium text-blue-500 dark:border-blue-600 dark:text-blue-600">
-                            <TrendingUp size={18} />
-                            15%
-                        </span>
-                    </div>
-                </div>
-                <div className="card">
-                    <div className="card-header">
-                        <div className="rounded-lg bg-blue-500/20 p-2 text-blue-500 transition-colors dark:bg-blue-600/20 dark:text-blue-600">
-                            <CreditCard size={26} />
-                        </div>
-                        <p className="card-title">Sales</p>
-                    </div>
-                    <div className="card-body bg-slate-100 transition-colors dark:bg-slate-950">
-                        <p className="text-3xl font-bold text-slate-900 transition-colors dark:text-slate-50">12,340</p>
-                        <span className="flex w-fit items-center gap-x-2 rounded-full border border-blue-500 px-2 py-1 font-medium text-blue-500 dark:border-blue-600 dark:text-blue-600">
-                            <TrendingUp size={18} />
-                            19%
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-7">
-                <div className="card col-span-1 md:col-span-2 lg:col-span-4">
-                    <div className="card-header">
-                        <p className="card-title">Overview</p>
-                    </div>
-                    <div className="card-body p-0">
-                        <ResponsiveContainer
-                            width="100%"
-                            height={300}
-                        >
-                            <AreaChart
-                                data={overviewData}
-                                margin={{
-                                    top: 0,
-                                    right: 0,
-                                    left: 0,
-                                    bottom: 0,
-                                }}
-                            >
-                                <defs>
-                                    <linearGradient
-                                        id="colorTotal"
-                                        x1="0"
-                                        y1="0"
-                                        x2="0"
-                                        y2="1"
-                                    >
-                                        <stop
-                                            offset="5%"
-                                            stopColor="#2563eb"
-                                            stopOpacity={0.8}
-                                        />
-                                        <stop
-                                            offset="95%"
-                                            stopColor="#2563eb"
-                                            stopOpacity={0}
-                                        />
-                                    </linearGradient>
-                                </defs>
-                                <Tooltip
-                                    cursor={false}
-                                    formatter={(value) => `$${value}`}
-                                />
+  const stats = [
+    {
+      title: "Total Products",
+      value: "25,154",
+      percent: "25%",
+      icon: Package,
+    },
+    {
+      title: "Total Paid Orders",
+      value: formatINR(1600000),
+      percent: "12%",
+      icon: DollarSign,
+    },
+    {
+      title: "Total Customers",
+      value: "15.4k",
+      percent: "15%",
+      icon: Users,
+    },
+    {
+      title: "Total Sales",
+      value: formatINR(1234000),
+      percent: "19%",
+      icon: CreditCard,
+    },
+  ];
 
-                                <XAxis
-                                    dataKey="name"
-                                    strokeWidth={0}
-                                    stroke={theme === "light" ? "#475569" : "#94a3b8"}
-                                    tickMargin={6}
-                                />
-                                <YAxis
-                                    dataKey="total"
-                                    strokeWidth={0}
-                                    stroke={theme === "light" ? "#475569" : "#94a3b8"}
-                                    tickFormatter={(value) => `$${value}`}
-                                    tickMargin={6}
-                                />
+  return (
+    <div className="flex flex-col gap-y-8">
+      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Dashboard
+      </h1>
 
-                                <Area
-                                    type="monotone"
-                                    dataKey="total"
-                                    stroke="#2563eb"
-                                    fillOpacity={1}
-                                    fill="url(#colorTotal)"
-                                />
-                            </AreaChart>
-                        </ResponsiveContainer>
-                    </div>
+      {/* ================= STAT CARDS ================= */}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {stats.map((item) => (
+          <div
+            key={item.title}
+            className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-950"
+          >
+            <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-blue-500/10 blur-2xl group-hover:bg-blue-500/20" />
+
+            <div className="relative p-6">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                  {item.title}
+                </p>
+                <div className="rounded-xl bg-blue-500/10 p-2 text-blue-600">
+                  <item.icon size={22} />
                 </div>
-                <div className="card col-span-1 md:col-span-2 lg:col-span-3">
-                    <div className="card-header">
-                        <p className="card-title">Recent Sales</p>
-                    </div>
-                    <div className="card-body h-[300px] overflow-auto p-0">
-                        {recentSalesData.map((sale) => (
-                            <div
-                                key={sale.id}
-                                className="flex items-center justify-between gap-x-4 py-2 pr-2"
-                            >
-                                <div className="flex items-center gap-x-4">
-                                    <img
-                                        src={sale.image}
-                                        alt={sale.name}
-                                        className="size-10 flex-shrink-0 rounded-full object-cover"
-                                    />
-                                    <div className="flex flex-col gap-y-2">
-                                        <p className="font-medium text-slate-900 dark:text-slate-50">{sale.name}</p>
-                                        <p className="text-sm text-slate-600 dark:text-slate-400">{sale.email}</p>
-                                    </div>
-                                </div>
-                                <p className="font-medium text-slate-900 dark:text-slate-50">${sale.total}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+              </div>
+
+              <p className="mt-3 text-3xl font-extrabold text-slate-900 dark:text-white">
+                {item.value}
+              </p>
+
+              <div className="mt-3 flex items-center gap-2 text-sm font-semibold text-green-600">
+                <TrendingUp size={16} />
+                {item.percent} increase
+              </div>
             </div>
-            <div className="card">
-                <div className="card-header">
-                    <p className="card-title">Top Orders</p>
-                </div>
-                <div className="card-body p-0">
-                    <div className="relative h-[500px] w-full flex-shrink-0 overflow-auto rounded-none [scrollbar-width:_thin]">
-                        <table className="table">
-                            <thead className="table-header">
-                                <tr className="table-row">
-                                    <th className="table-head">#</th>
-                                    <th className="table-head">Product</th>
-                                    <th className="table-head">Price</th>
-                                    <th className="table-head">Status</th>
-                                    <th className="table-head">Rating</th>
-                                    <th className="table-head">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody className="table-body">
-                                {topProducts.map((product) => (
-                                    <tr
-                                        key={product.number}
-                                        className="table-row"
-                                    >
-                                        <td className="table-cell">{product.number}</td>
-                                        <td className="table-cell">
-                                            <div className="flex w-max gap-x-4">
-                                                <img
-                                                    src={product.image}
-                                                    alt={product.name}
-                                                    className="size-14 rounded-lg object-cover"
-                                                />
-                                                <div className="flex flex-col">
-                                                    <p>{product.name}</p>
-                                                    <p className="font-normal text-slate-600 dark:text-slate-400">{product.description}</p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td className="table-cell">${product.price}</td>
-                                        <td className="table-cell">{product.status}</td>
-                                        <td className="table-cell">
-                                            <div className="flex items-center gap-x-2">
-                                                <Star
-                                                    size={18}
-                                                    className="fill-yellow-600 stroke-yellow-600"
-                                                />
-                                                {product.rating}
-                                            </div>
-                                        </td>
-                                        <td className="table-cell">
-                                            <div className="flex items-center gap-x-4">
-                                                <button className="text-blue-500 dark:text-blue-600">
-                                                    <PencilLine size={20} />
-                                                </button>
-                                                <button className="text-red-500">
-                                                    <Trash size={20} />
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            <Footer />
+          </div>
+        ))}
+      </div>
+
+      {/* ================= GRAPH + RECENT SALES ================= */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-7">
+        {/* Revenue Chart */}
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950 lg:col-span-4">
+          <div className="border-b border-slate-200 p-5 dark:border-slate-800">
+            <p className="text-lg font-bold">Revenue Overview</p>
+            <p className="text-sm text-slate-500">
+              Monthly revenue performance
+            </p>
+          </div>
+
+          <div className="p-4">
+            <ResponsiveContainer width="100%" height={320}>
+              <AreaChart data={overviewData}>
+                <defs>
+                  <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.8} />
+                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0.05} />
+                  </linearGradient>
+                </defs>
+
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke={theme === "light" ? "#e5e7eb" : "#334155"}
+                />
+
+                <XAxis
+                  dataKey="name"
+                  stroke={theme === "light" ? "#475569" : "#94a3b8"}
+                />
+
+                <YAxis
+                  tickFormatter={(v) => `₹${v / 1000}k`}
+                  stroke={theme === "light" ? "#475569" : "#94a3b8"}
+                />
+
+                <Tooltip
+                  formatter={(value) => formatINR(value)}
+                  contentStyle={{
+                    backgroundColor:
+                      theme === "light" ? "#ffffff" : "#020617",
+                    borderRadius: "12px",
+                    border: "1px solid #e5e7eb",
+                    boxShadow: "0 10px 30px rgba(0,0,0,0.1)",
+                  }}
+                />
+
+                <Area
+                  type="monotone"
+                  dataKey="total"
+                  stroke="#2563eb"
+                  strokeWidth={2}
+                  fill="url(#revenueGradient)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
-    );
+
+        {/* Recent Sales */}
+        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950 lg:col-span-3">
+          <div className="border-b border-slate-200 p-5 dark:border-slate-800">
+            <p className="text-lg font-bold">Recent Sales</p>
+          </div>
+
+          <div className="h-[320px] overflow-auto p-4">
+            {recentSalesData.map((sale) => (
+              <div
+                key={sale.id}
+                className="flex items-center justify-between rounded-xl px-4 py-3 transition hover:bg-slate-100 dark:hover:bg-slate-800"
+              >
+                <div className="flex items-center gap-4">
+                  <img
+                    src={`https://ui-avatars.com/api/?name=${sale.name}&background=2563eb&color=fff`}
+                    className="size-11 rounded-full ring-2 ring-blue-500/30"
+                  />
+                  <div>
+                    <p className="font-medium">{sale.name}</p>
+                    <p className="text-sm text-slate-500">{sale.email}</p>
+                  </div>
+                </div>
+                <p className="font-semibold">
+                  {formatINR(sale.total)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ================= TOP PRODUCTS ================= */}
+      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
+        <div className="border-b border-slate-200 p-5 dark:border-slate-800">
+          <p className="text-lg font-bold">Top Orders</p>
+        </div>
+
+        <div className="overflow-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-slate-100 dark:bg-slate-900">
+              <tr>
+                <th className="p-4 text-left">#</th>
+                <th className="p-4 text-left">Product</th>
+                <th className="p-4 text-left">Price</th>
+                <th className="p-4 text-left">Status</th>
+                <th className="p-4 text-left">Rating</th>
+                <th className="p-4 text-left">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {topProducts.map((product) => (
+                <tr
+                  key={product.number}
+                  className="border-t transition hover:bg-slate-50 dark:hover:bg-slate-900"
+                >
+                  <td className="p-4">{product.number}</td>
+
+                  <td className="p-4">
+                    <div className="flex gap-4">
+                      <img
+                        src={`https://picsum.photos/seed/${product.number}/80/80`}
+                        className="size-14 rounded-xl border p-1"
+                      />
+                      <div>
+                        <p className="font-medium">{product.name}</p>
+                        <p className="text-xs text-slate-500">
+                          {product.description}
+                        </p>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td className="p-4">
+                    {formatINR(product.price * 80)}
+                  </td>
+
+                  <td className="p-4">
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        product.status === "In Stock"
+                          ? "bg-green-100 text-green-700"
+                          : "bg-red-100 text-red-700"
+                      }`}
+                    >
+                      {product.status}
+                    </span>
+                  </td>
+
+                  <td className="p-4 flex items-center gap-2">
+                    <Star
+                      size={16}
+                      className="fill-yellow-500 stroke-yellow-500"
+                    />
+                    {product.rating}
+                  </td>
+
+                  <td className="p-4">
+                    <div className="flex gap-2">
+                      <button className="rounded-lg p-2 text-blue-600 hover:bg-blue-100">
+                        <PencilLine size={16} />
+                      </button>
+                      <button className="rounded-lg p-2 text-red-600 hover:bg-red-100">
+                        <Trash size={16} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="mt-10 border-t pt-6">
+        <Footer />
+      </div>
+    </div>
+  );
 };
 
 export default DashboardPage;
